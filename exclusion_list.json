@@ -1,0 +1,18 @@
+{
+  "updated_at": "2026-12-29T13:37:00Z",
+  "source": "Grok X/Twitter live search (@LagouSage & NoFake community)",
+  "excluded_dois": [
+    "10.1038/s41586-022-04431-8",
+    "10.1038/s41586-023-06373-1",
+    "10.1038/s41586-020-2623-z",
+    "10.1038/s41586-024-07608-5",
+    "10.1038/s41586-021-03362-0",
+    "10.1038/s41586-022-05030-3",
+    "10.1038/s41586-022-05374-w",
+    "10.1038/s41586-024-07620-9",
+    "10.1038/s41586-023-06249-4",
+    "10.1038/s41586-023-05991-z",
+    "10.1038/s41586-019-1705-2"
+  ],
+  "notes": "LagouSage focused on 2019-2024 Nature main journal. Blue ocean: 2025-2026 Nature, Nature sub-journals (Nat Metab, Nat Cell Biol, Nat Med, Nat Immunol), Cell, Science."
+}
