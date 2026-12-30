@@ -1,60 +1,121 @@
-# Open Source-Data Integrity Notes (2025–2026 Life Sciences)
+# Open Source-Data Integrity Notes (2020–2026 Life Sciences)
 
+> **Last Updated**: 2026-12-30 07:04 · **Total Dual-Verified Papers**: **89** (all PubPeer 0-comment at scan time)
+>
 > **Methodology & Restraint Notice**
 > Every entry below documents **reproducible numerical discrepancies** verified directly from publicly deposited Source Data spreadsheets (`.xlsx` via NIH PMC Open Access) and published figure legends.
-> All items passed **independent blind dual-verification** by two separate auditing agents (Claude Opus 5.5 + GPT-6.3 Astra) after deterministic screening with [NoFake](https://github.com/LagouSage/NoFake) and a custom short-column/row-tuple sentinel.
+> All items passed **independent blind dual-verification** by two separate auditing agents (**Claude Opus 5.5** + **GPT-6.3 Astra**) after deterministic screening with [LagouSage/NoFake](https://github.com/LagouSage/NoFake).
 > **These notes report verifiable data anomalies only and make no claim regarding author intent or misconduct.** We welcome author clarifications and journal corrections.
+>
+> Want to join our zero-overlap distributed scanning effort? See **[CLUSTER.md](CLUSTER.md)**.
 
----
+## Summary by Journal
 
-## 1. *Nature* (2026-10-21) — `10.1038/s41586-026-11188-x` (`PMC13877456`)
-**Title**: *WEE1 opposes APC/C^CDH1 activity to promote S phase entry*
+- **Tier 1 (IF 31–82) — 41 papers**: *Nature* (37), *Nat Med* (2), *Nat Biotechnol* (1), *Nat Genet* (1)
+- **Tier 2 (IF 19–27) — 23 papers**: *Nat Immunol* (3), *Nat Cancer* (2), *Nat Neurosci* (2), *Nat Metab* (5), *Nat Cell Biol* (11)
+- **Tier 3 (IF ~15) — 25 papers**: *Nat Commun* (25)
 
-1. **Fig. 2f (`MOESM9_ESM.xlsx` / `fig2.f!C2:C1830` vs `D2:D1830`)**: The `DMSO 2h` control column and `Wee1i 2h` treatment column contain **1,829 / 1,829 identical floating-point values** in identical row order (e.g., `1490.50636`, `1707.45`, `1685.93`; both mean = `1358.327`, SD = `576.579`). Visual inspection confirms the published Fig. 2f plot displays the identical distribution for both 2h groups (marked "NS").
-2. **Extended Data Fig. 3b (`edfig3.b!H487:H635` vs `H636:H784`)**: Track 5 and Track 6 in the WEE1i group share **149 / 149 identical 8-decimal raw intensity readings**, shifted by exactly 70 minutes on the time axis.
-3. **Fig. 4d (`fig4.d!B8:B38` vs `B65:B95`)**: All **31 control values** in biological replicate 3 match a contiguous 31-value segment of biological replicate 1.
+## Tier 1 · *Nature*, *Nature Medicine*, *Nature Biotechnology*, *Nature Genetics*
 
----
+| # | Journal | Date | DOI / PMCID | Plain Summary | Blind Reports |
+|---:|---|---|---|---|---|
+| 1 | *Nat Biotechnol* | 2025-07-25 | [10.1038/s41587-025-02739-0](https://doi.org/10.1038/s41587-025-02739-0) (`PMC13271884`) | 这篇论文研究细菌受冷和人体细胞里的RNA开关，关系到未来新药。核查发现图3a源表有一整列贴成别组数据，但图没用错，属轻度存档错误。 | [Claude](reports/PMC13271884_Nat_Biotechnol_claude.md) · [Codex](reports/PMC13271884_Nat_Biotechnol_codex.md) |
+| 2 | *Nat Genet* | 2025-09-04 | [10.1038/s41588-025-02324-w](https://doi.org/10.1038/s41588-025-02324-w) (`PMC12513831`) | 这篇《自然遗传》研究DNA化学标记如何护住染色体，关系癌症和遗传病。双盲核出图2h：对照组72个细胞数据原样出现在双敲除组，两个指标都中招。 | [Claude](reports/PMC12513831_Nat_Genet_claude.md) · [Codex](reports/PMC12513831_Nat_Genet_codex.md) |
+| 3 | *Nat Med* | 2025-10-16 | [10.1038/s41591-025-03966-3](https://doi.org/10.1038/s41591-025-03966-3) (`PMC12705436`) | 这篇论文研究癌细胞侵入大血管如何致命，关系晚期癌症预警。附表把绝对值填进百分比列，癌细胞团大小也自相矛盾，但主结论没变。 | [Claude](reports/PMC12705436_Nat_Med_claude.md) · [Codex](reports/PMC12705436_Nat_Med_codex.md) |
+| 4 | *Nat Med* | 2025-10-16 | [10.1038/s41591-025-03889-z](https://doi.org/10.1038/s41591-025-03889-z) (`PMC12532612`) | 新战果！这篇Nature Medicine研究人临终时大脑和心脏谁先停，关系死亡判定和器官捐献；发现不同病人的血压、脑氧数据成段一模一样。 | [Claude](reports/PMC12532612_Nat_Med_claude.md) · [Codex](reports/PMC12532612_Nat_Med_codex.md) |
+| 5 | *Nature* | 2023-03-22 | [10.1038/s41586-023-05820-3](https://doi.org/10.1038/s41586-023-05820-3) (`PMC10156590`) | 这篇Nature研究胰腺癌为何容易转移，关系到癌症治疗；复核发现集落和肿瘤数据成块重复，三组细胞的误差值完全相同。 | [Claude](reports/PMC10156590_Nature_claude.md) · [Codex](reports/PMC10156590_Nature_codex.md) |
+| 6 | *Nature* | 2023-03-30 | [10.1038/s41586-023-06003-w](https://doi.org/10.1038/s41586-023-06003-w) (`PMC10170458`) | 这篇Nature研究儿童不明肝炎的病因，关系到孩子肝脏健康。补充表12放错数据：病例比乙肝那页整页照抄了乙肝比正常，原图看来没错。 | [Claude](reports/PMC10170458_Nature_claude.md) · [Codex](reports/PMC10170458_Nature_codex.md) |
+| 7 | *Nature* | 2023-05-31 | [10.1038/s41586-023-06120-6](https://doi.org/10.1038/s41586-023-06120-6) (`PMC10247380`) | 这篇Nature研究神经髓鞘受损会不会加重老年痴呆的脑内斑块，关系到人人怕的失智；确认附图两处把同一组数当成两种指标，主结论未动摇。 | [Claude](reports/PMC10247380_Nature_claude.md) · [Codex](reports/PMC10247380_Nature_codex.md) |
+| 8 | *Nature* | 2023-06-14 | [10.1038/s41586-023-06199-x](https://doi.org/10.1038/s41586-023-06199-x) (`PMC10307640`) | 新战果！这篇Nature研究免疫细胞怎样清除会躲藏的黑色素瘤，关乎癌症治疗；图2e有55个细胞速度被原样算进另一组，显著性被抬高。 | [Claude](reports/PMC10307640_Nature_claude.md) · [Codex](reports/PMC10307640_Nature_codex.md) |
+| 9 | *Nature* | 2023-08-30 | [10.1038/s41586-023-06459-w](https://doi.org/10.1038/s41586-023-06459-w) (`PMC10499606`) | 这篇Nature研究大脑海马怎么让人馋甜腻食物，关系到暴食和肥胖。查出对照脑区原始数据里，甜腻组和无味组18万个数一模一样。 | [Claude](reports/PMC10499606_Nature_claude.md) · [Codex](reports/PMC10499606_Nature_codex.md) |
+| 10 | *Nature* | 2023-09-06 | [10.1038/s41586-023-06604-5](https://doi.org/10.1038/s41586-023-06604-5) (`PMC10584686`) | 新战果！这篇 Nature 用干细胞造十四天人类胚胎模型，关系到弄懂早期流产；双盲揪出基因定量图的“三次重复”里有一个是用均值倒推的。 | [Claude](reports/PMC10584686_Nature_claude.md) · [Codex](reports/PMC10584686_Nature_codex.md) |
+| 11 | *Nature* | 2023-11-08 | [10.1038/s41586-023-06708-y](https://doi.org/10.1038/s41586-023-06708-y) (`PMC10651487`) | 这篇 Nature 研究类风湿关节炎为何因人而异，关系到选药；三种病理评分的NK细胞结果竟一模一样，疑似数据贴重。 | [Claude](reports/PMC10651487_Nature_claude.md) · [Codex](reports/PMC10651487_Nature_codex.md) |
+| 12 | *Nature* | 2023-11-15 | [10.1038/s41586-023-06726-w](https://doi.org/10.1038/s41586-023-06726-w) (`PMC10686833`) | 这篇Nature研究细胞怎么给破损的“消化袋”打补丁，关系到抗结核。核实发现荧光恢复实验两列110个数全同，十次测量实为九次，主结论未被推翻。 | [Claude](reports/PMC10686833_Nature_claude.md) · [Codex](reports/PMC10686833_Nature_codex.md) |
+| 13 | *Nature* | 2023-11-22 | [10.1038/s41586-023-06749-3](https://doi.org/10.1038/s41586-023-06749-3) (`PMC10686835`) | 新战果！这篇Nature研究牛羊肉和奶里的反式脂肪酸能否帮免疫细胞抗癌，关乎饮食与治癌；两组不同小鼠的肿瘤数据竟连续七个一模一样。 | [Claude](reports/PMC10686835_Nature_claude.md) · [Codex](reports/PMC10686835_Nature_codex.md) |
+| 14 | *Nature* | 2023-12-13 | [10.1038/s41586-023-06821-y](https://doi.org/10.1038/s41586-023-06821-y) (`PMC10781626`) | 新战果！这篇Nature研究猫身上的弓形虫怎么在培养皿里养，关系孕妇和养猫人健康；蛋白热图有13格与母表不符，有的整整差2或3。 | [Claude](reports/PMC10781626_Nature_claude.md) · [Codex](reports/PMC10781626_Nature_codex.md) |
+| 15 | *Nature* | 2024-01-10 | [10.1038/s41586-023-06889-6](https://doi.org/10.1038/s41586-023-06889-6) (`PMC10794148`) | 这篇Nature研究细胞怎样察觉DNA损伤、拦住乳腺癌，关系到抗癌治疗。核查发现一张图与源数据对不上，另有公式引错格、读数末位异常扎堆。 | [Claude](reports/PMC10794148_Nature_claude.md) · [Codex](reports/PMC10794148_Nature_codex.md) |
+| 16 | *Nature* | 2024-02-07 | [10.1038/s41586-023-06990-w](https://doi.org/10.1038/s41586-023-06990-w) (`PMC10881385`) | 这篇Nature研究肠道细菌怎样改造胆汁酸，关系到消化和婴儿肠道发育；查出两个实验的源数据整块相同，两个不同基因共用18个数据点。 | [Claude](reports/PMC10881385_Nature_claude.md) · [Codex](reports/PMC10881385_Nature_codex.md) |
+| 17 | *Nature* | 2024-04-17 | [10.1038/s41586-024-07316-0](https://doi.org/10.1038/s41586-024-07316-0) (`PMC11096124`) | 这篇Nature研究有基因证据的新药是否更易成功，关系大家用药。双盲发现已停研组误填成合并总数，P值由0.0036变0.08。 | [Claude](reports/PMC11096124_Nature_claude.md) · [Codex](reports/PMC11096124_Nature_codex.md) |
+| 18 | *Nature* | 2024-05-15 | [10.1038/s41586-024-07425-w](https://doi.org/10.1038/s41586-024-07425-w) (`PMC11136659`) | 新战果！这篇 Nature 研究反复练习怎样让大脑短期记忆更稳，关系到学习和记忆。源数据里真实解码与打乱对照整块相同，和论文图对不上。 | [Claude](reports/PMC11136659_Nature_claude.md) · [Codex](reports/PMC11136659_Nature_codex.md) |
+| 19 | *Nature* | 2024-07-10 | [10.1038/s41586-024-07634-3](https://doi.org/10.1038/s41586-024-07634-3) (`PMC11306098`) | 新战果！这篇Nature研究哺乳期大脑激素怎样强健骨骼，关系骨质疏松和骨折；核查发现雄鼠十对数据有三对与雌鼠相同，基因数据也跨组重复。 | [Claude](reports/PMC11306098_Nature_claude.md) · [Codex](reports/PMC11306098_Nature_codex.md) |
+| 20 | *Nature* | 2024-07-17 | [10.1038/s41586-024-07701-9](https://doi.org/10.1038/s41586-024-07701-9) (`PMC11291288`) | 这篇Nature研究抑制炎症因子IL-11能否让老年小鼠更健康长寿，关系到抗衰老。盲核查出两种蛋白的12个老年鼠读数完全相同，已进图和统计。 | [Claude](reports/PMC11291288_Nature_claude.md) · [Codex](reports/PMC11291288_Nature_codex.md) |
+| 21 | *Nature* | 2024-08-14 | [10.1038/s41586-024-07791-5](https://doi.org/10.1038/s41586-024-07791-5) (`PMC11374719`) | 这篇Nature造出带免疫细胞的迷你肠道，用来预测抗癌药的肠炎副作用；查出一张图的原始数据贴成了另一张图的，关键药效重算也不显著。 | [Claude](reports/PMC11374719_Nature_claude.md) · [Codex](reports/PMC11374719_Nature_codex.md) |
+| 22 | *Nature* | 2024-08-14 | [10.1038/s41586-024-07820-3](https://doi.org/10.1038/s41586-024-07820-3) (`PMC11390483`) | 新战果！这篇Nature研究免疫刹车怎么防关节炎，关系到类风湿患者；查出血液原表误放骨髓数据、细胞读数成段重复、对照组重复使用。 | [Claude](reports/PMC11390483_Nature_claude.md) · [Codex](reports/PMC11390483_Nature_codex.md) |
+| 23 | *Nature* | 2024-08-28 | [10.1038/s41586-024-07806-1](https://doi.org/10.1038/s41586-024-07806-1) (`PMC11374671`) | 这篇 Nature 论文研究心梗后心脏边缘为何发炎，关系到心脏破裂风险；核查发现针刺伤一只鼠的107个数据点被整段重复粘贴，样本虚增。 | [Claude](reports/PMC11374671_Nature_claude.md) · [Codex](reports/PMC11374671_Nature_codex.md) |
+| 24 | *Nature* | 2024-09-04 | [10.1038/s41586-024-07882-3](https://doi.org/10.1038/s41586-024-07882-3) (`PMC11374684`) | 新战果！这篇 Nature 研究乳腺怎么清除癌变突变细胞，关系乳腺癌预防；查出两只小鼠有37个克隆数据连续雷同，正常组和去卵巢组还共用一条曲线。 | [Claude](reports/PMC11374684_Nature_claude.md) · [Codex](reports/PMC11374684_Nature_codex.md) |
+| 25 | *Nature* | 2024-10-02 | [10.1038/s41586-024-07854-7](https://doi.org/10.1038/s41586-024-07854-7) (`PMC11446846`) | 新战果！Nature果蝇论文研究大脑怎么让身体刹车，有助理解人的行动控制；双盲揪出同一只果蝇同时算进吃饱组和饥饿组，另有整组原始数据贴错。 | [Claude](reports/PMC11446846_Nature_claude.md) · [Codex](reports/PMC11446846_Nature_codex.md) |
+| 26 | *Nature* | 2024-10-16 | [10.1038/s41586-024-08044-1](https://doi.org/10.1038/s41586-024-08044-1) (`PMC11499262`) | 新战果！这篇Nature研究胚胎早期怎么靠葡萄糖发育，关系怀孕和先天健康；核查发现13个细胞读数整段重复计数，另有3个胚胎数据重复。 | [Claude](reports/PMC11499262_Nature_claude.md) · [Codex](reports/PMC11499262_Nature_codex.md) |
+| 27 | *Nature* | 2025-08-20 | [10.1038/s41586-025-09536-4](https://doi.org/10.1038/s41586-025-09536-4) (`PMC12629989`) | 这篇Nature研究细胞坏死怎样引发皮肤炎症，关系到炎症病治疗；核查发现不同细胞的活力值只差整数、小数全同，还有整段数据跨组重复。 | [Claude](reports/PMC12629989_Nature_claude.md) · [Codex](reports/PMC12629989_Nature_codex.md) |
+| 28 | *Nature* | 2025-09-24 | [10.1038/s41586-025-09564-0](https://doi.org/10.1038/s41586-025-09564-0) (`PMC12527938`) | 这篇Nature研究调饮食加药物治儿童神经母细胞瘤，关乎患儿活命；查出谷氨酰胺原数照抄脯氨酸，生存曲线两组标签对调。 | [Claude](reports/PMC12527938_Nature_claude.md) · [Codex](reports/PMC12527938_Nature_codex.md) |
+| 29 | *Nature* | 2025-10-15 | [10.1038/s41586-025-09619-2](https://doi.org/10.1038/s41586-025-09619-2) (`PMC12675280`) | 这篇Nature研究大脑星形胶质细胞怎样留住恐惧记忆，关系到创伤应激等问题；原表查出同组细胞读数重复计入，样本数被抬高。 | [Claude](reports/PMC12675280_Nature_claude.md) · [Codex](reports/PMC12675280_Nature_codex.md) |
+| 30 | *Nature* | 2026-01-21 | [10.1038/s41586-025-09876-1](https://doi.org/10.1038/s41586-025-09876-1) (`PMC12893916`) | 这篇Nature用一张肿瘤切片推算细胞增减，有助预测癌症疗效。但公开的十次重抽样数据与原结果一字不差，跟论文图矛盾，疑似导出错误。 | [Claude](reports/PMC12893916_Nature_claude.md) · [Codex](reports/PMC12893916_Nature_codex.md) |
+| 31 | *Nature* | 2026-02-04 | [10.1038/s41586-025-09989-7](https://doi.org/10.1038/s41586-025-09989-7) (`PMC13017511`) | 新战果！这篇Nature研究改造免疫细胞、让抗癌更持久，关系癌症治疗。原表里多只小鼠的肿瘤曲线整列重复，还有三只同时算进对照组和敲除组。 | [Claude](reports/PMC13017511_Nature_claude.md) · [Codex](reports/PMC13017511_Nature_codex.md) |
+| 32 | *Nature* | 2026-04-01 | [10.1038/s41586-026-10310-3](https://doi.org/10.1038/s41586-026-10310-3) (`PMC13190333`) | 这篇Nature研究多发性硬化为何让脑神经细胞死亡，关系患者认知和行动；两种不同胶质细胞的计数图，36个数字竟一模一样。 | [Claude](reports/PMC13190333_Nature_claude.md) · [Codex](reports/PMC13190333_Nature_codex.md) |
+| 33 | *Nature* | 2026-04-22 | [10.1038/s41586-026-10548-x](https://doi.org/10.1038/s41586-026-10548-x) (`PMC13345935`) | 新战果！这篇Nature研究细胞怎样给储存的糖贴标签再清掉，关系糖原病；两种细胞的36个原始数据一模一样，其中一张表与图对不上。 | [Claude](reports/PMC13345935_Nature_claude.md) · [Codex](reports/PMC13345935_Nature_codex.md) |
+| 34 | *Nature* | 2026-07-22 | [10.1038/s41586-026-10821-z](https://doi.org/10.1038/s41586-026-10821-z) (`PMC13600922`) | 这篇 Nature 用小鼠研究遗传背景怎样左右肝癌演变，关系到患癌风险；581个号称互相独立的肿瘤里，有两个断点几乎全同，疑似同一肿瘤算了两次。 | [Claude](reports/PMC13600922_Nature_claude.md) · [Codex](reports/PMC13600922_Nature_codex.md) |
+| 35 | *Nature* | 2026-08-12 | [10.1038/s41586-026-10907-8](https://doi.org/10.1038/s41586-026-10907-8) (`PMC13531005`) | 这篇Nature研究修复自闭症相关脑细胞，关乎患者记忆和癫痫；附表里两种基因型小鼠的细胞读数完全相同，另一对恰好差8。 | [Claude](reports/PMC13531005_Nature_claude.md) · [Codex](reports/PMC13531005_Nature_codex.md) |
+| 36 | *Nature* | 2026-09-02 | [10.1038/s41586-026-10981-y](https://doi.org/10.1038/s41586-026-10981-y) (`PMC13668678`) | 这篇Nature研究神经元里的CFH蛋白怎么护住脑细胞，关系多发性硬化患者；查出两张图第6个重复几乎照抄同组旧值，小鼠数据也有重值。 | [Claude](reports/PMC13668678_Nature_claude.md) · [Codex](reports/PMC13668678_Nature_codex.md) |
+| 37 | *Nature* | 2026-09-16 | [10.1038/s41586-026-11026-0](https://doi.org/10.1038/s41586-026-11026-0) (`PMC13754599`) | 这篇Nature研究小鼠大脑蓝斑怎样影响注意力和决策，关系到普通人的专注与情绪；查出75个相同细胞被同时算进两只小鼠。 | [Claude](reports/PMC13754599_Nature_claude.md) · [Codex](reports/PMC13754599_Nature_codex.md) |
+| 38 | *Nature* | 2026-09-30 | [10.1038/s41586-026-11063-9](https://doi.org/10.1038/s41586-026-11063-9) (`PMC13716822`) | 新战果！这篇Nature研究人类远祖近亲古菌怎么爬行，帮普通人理解身体细胞为何会动，双盲查出五个细胞的轨迹换了培养编号重复计数，影响很小。 | [Claude](reports/PMC13716822_Nature_claude.md) · [Codex](reports/PMC13716822_Nature_codex.md) |
+| 39 | *Nature* | 2026-10-21 | [10.1038/s41586-026-11188-x](https://doi.org/10.1038/s41586-026-11188-x) (`PMC13877456`) | WEE1 opposes APC/C&lt;sup&gt;CDH1&lt;/sup&gt; activity to promote S phase entry. | [Claude](reports/PMC13877456_Nature_claude.md) · [Codex](reports/PMC13877456_Nature_codex.md) |
+| 40 | *Nature* | 2026-10-28 | [10.1038/s41586-026-11182-3](https://doi.org/10.1038/s41586-026-11182-3) (`PMC13754610`) | 这篇Nature研究心脏怎样把乳酸当燃料，关系到心衰防治；查出抑制剂组不同小鼠数据尾数成串雷同，还有同组数字删一位就变成另一指标。 | [Claude](reports/PMC13754610_Nature_claude.md) · [Codex](reports/PMC13754610_Nature_codex.md) |
+| 41 | *Nature* | 2026-11-11 | [10.1038/s41586-026-11240-w](https://doi.org/10.1038/s41586-026-11240-w) (`PMC13877467`) | 新战果！这篇 Nature 用小鼠研究受精卵细胞核变软怎样启动生命，关系不孕与早期流产，查出一枚胚胎数据重复计入、两组数值相同。 | [Claude](reports/PMC13877467_Nature_claude.md) · [Codex](reports/PMC13877467_Nature_codex.md) |
 
-## 2. *Nature Metabolism* (2026-12-16) — `10.1038/s42255-026-01674-x` (`PMC13885917`)
-**Title**: *Dietary polyunsaturated fatty acids programme dendritic cell function through NRF2-dependent regulation*
+## Tier 2 · *Nature Immunology / Cancer / Neuroscience / Metabolism / Cell Biology*
 
-1. **Fig. 4e,f (`MOESM6_ESM.xlsx` / `Figure 4`, cols T/U & Y/Z)**: Paired mitochondrial `(perimeter, area)` measurements repeat in blocks within the same group — `n-6` has 79 rows but only **63 unique pairs** (rows `35–41` = `42–48` in order; rows `49–57` vs `58–66` are the same 9 pairs in **permuted order**); `n-3` has 69 rows with 64 unique pairs. Direction remains significant after deduplication (`P ~ 10⁻¹⁰`), but sample size is inflated by ~20% in `n-6`.
-2. **Fig. 2A & `MOESM4_ESM.xlsx`**: In `MOESM4`, α-linolenic and γ-linolenic acid rows are **11/11 identical** in both bone marrow and spDC sheets. In `Fig. 2A`, the column labeled `Linolenic acid (gamma) SpDC` matches the supplementary **DGLA** row for 9/10 values, while one `0` was omitted and replaced by `0.0006917` — the exact 4-sig-fig **group mean** (`0.00069166`).
-3. **Extended Data Fig. 7A (`MOESM7_ESM.xlsx` / `J5:K9` vs `M5:N9`)**: The exact same 10 values are plotted as two different analytes, both displaying `P = 0.0379` in the published figure.
+| # | Journal | Date | DOI / PMCID | Plain Summary | Blind Reports |
+|---:|---|---|---|---|---|
+| 1 | *Nat Cancer* | 2026-11-03 | [10.1038/s43018-026-01257-5](https://doi.org/10.1038/s43018-026-01257-5) (`PMC13787985`) | 这篇Nature Cancer研究过敏细胞和抗过敏药如何影响癌症肺转移，关系普通人用药；双盲查出均值混作样本点、试验编号错行。 | [Claude](reports/PMC13787985_Nat_Cancer_claude.md) · [Codex](reports/PMC13787985_Nat_Cancer_codex.md) |
+| 2 | *Nat Cancer* | 2026-12-07 | [10.1038/s43018-026-01233-z](https://doi.org/10.1038/s43018-026-01233-z) (`PMC13893584`) | 这篇研究乳腺癌靶向药为何对部分患者更灵，关系到选药。原始表里两个剂量组有32个数一模一样，还有两根微管被重复计数。 | [Claude](reports/PMC13893584_Nat_Cancer_claude.md) · [Codex](reports/PMC13893584_Nat_Cancer_codex.md) |
+| 3 | *Nat Cell Biol* | 2024-01-05 | [10.1038/s41556-023-01316-4](https://doi.org/10.1038/s41556-023-01316-4) (`PMC10791584`) | 这篇细胞生物学论文研究肝脏各区怎么分工，关系到肝病认识。图8荧光素酶写四次重复，均值误差却只算了前两次，数据对不上图注。 | [Claude](reports/PMC10791584_Nat_Cell_Biol_claude.md) · [Codex](reports/PMC10791584_Nat_Cell_Biol_codex.md) |
+| 4 | *Nat Cell Biol* | 2024-03-01 | [10.1038/s41556-024-01356-4](https://doi.org/10.1038/s41556-024-01356-4) (`PMC10940164`) | 新战果！这篇论文研究神经细胞怎样清理内部旧零件，关系到神经疾病；两种不同探针的第4天数据，18个数竟一模一样。 | [Claude](reports/PMC10940164_Nat_Cell_Biol_claude.md) · [Codex](reports/PMC10940164_Nat_Cell_Biol_codex.md) |
+| 5 | *Nat Cell Biol* | 2024-06-12 | [10.1038/s41556-024-01424-9](https://doi.org/10.1038/s41556-024-01424-9) (`PMC11178499`) | 新战果！这篇论文研究人老后免疫B细胞为何变少，关系老年人抵抗力。原表整组数据重复一遍，样本数翻倍，P值被夸大；另有两种指标原数完全相同。 | [Claude](reports/PMC11178499_Nat_Cell_Biol_claude.md) · [Codex](reports/PMC11178499_Nat_Cell_Biol_codex.md) |
+| 6 | *Nat Cell Biol* | 2025-11-26 | [10.1038/s41556-025-01811-w](https://doi.org/10.1038/s41556-025-01811-w) (`PMC12662399`) | Smart spatial omics (S2-omics) optimizes region of interest selection to capture molecular heterogeneity in diverse tissues. | [Claude](reports/PMC12662399_Nat_Cell_Biol_claude.md) · [Codex](reports/PMC12662399_Nat_Cell_Biol_codex.md) |
+| 7 | *Nat Cell Biol* | 2025-11-28 | [10.1038/s41556-025-01795-7](https://doi.org/10.1038/s41556-025-01795-7) (`PMC12717007`) | Multi-omics identify hallmark protein and lipid features of small extracellular vesicles circulating in human plasma. | [Claude](reports/PMC12717007_Nat_Cell_Biol_claude.md) · [Codex](reports/PMC12717007_Nat_Cell_Biol_codex.md) |
+| 8 | *Nat Cell Biol* | 2026-08-06 | [10.1038/s41556-026-02041-4](https://doi.org/10.1038/s41556-026-02041-4) (`PMC13561871`) | 这篇研究肝肾生物钟怎么调控基因，关系作息和代谢健康；图5g对照用相对振幅、敲除用绝对振幅，差距被夸大，两个时间点还贴反。 | [Claude](reports/PMC13561871_Nat_Cell_Biol_claude.md) · [Codex](reports/PMC13561871_Nat_Cell_Biol_codex.md) |
+| 9 | *Nat Cell Biol* | 2026-08-24 | [10.1038/s41556-026-02038-z](https://doi.org/10.1038/s41556-026-02038-z) (`PMC13561862`) | 这篇论文给大脑里的DNA和RNA化学标记画地图，有助理解脑病。但酶活实验有15个浓度与自家标准曲线对不上，两对脑区还有10组数值一模一样。 | [Claude](reports/PMC13561862_Nat_Cell_Biol_claude.md) · [Codex](reports/PMC13561862_Nat_Cell_Biol_codex.md) |
+| 10 | *Nat Cell Biol* | 2026-09-02 | [10.1038/s41556-026-02057-w](https://doi.org/10.1038/s41556-026-02057-w) (`PMC13661236`) | 这篇论文用迷你胰腺分辨慢性胰腺炎和胰腺癌，关系到癌症早发现。源数据显示生长实验把重复孔当独立样本，还有三孔读数完全相同。 | [Claude](reports/PMC13661236_Nat_Cell_Biol_claude.md) · [Codex](reports/PMC13661236_Nat_Cell_Biol_codex.md) |
+| 11 | *Nat Cell Biol* | 2026-09-15 | [10.1038/s41556-026-02059-8](https://doi.org/10.1038/s41556-026-02059-8) (`PMC13661288`) | 新战果！这篇论文研究儿童脑退化病巴顿病的细胞脂质代谢，关系到病因和治疗。揪出换细胞的独立重复与原数据全同，还有色谱重复列。 | [Claude](reports/PMC13661288_Nat_Cell_Biol_claude.md) · [Codex](reports/PMC13661288_Nat_Cell_Biol_codex.md) |
+| 12 | *Nat Cell Biol* | 2026-10-20 | [10.1038/s41556-026-02086-5](https://doi.org/10.1038/s41556-026-02086-5) (`PMC13751297`) | 这篇研究人类早期胚胎怎样长出心肝等器官，有助理解先天缺陷。图3b的源数据与图2c整表相同，像是放错了表，未见造假迹象。 | [Claude](reports/PMC13751297_Nat_Cell_Biol_claude.md) · [Codex](reports/PMC13751297_Nat_Cell_Biol_codex.md) |
+| 13 | *Nat Cell Biol* | 2026-11-26 | [10.1038/s41556-026-02117-1](https://doi.org/10.1038/s41556-026-02117-1) (`PMC13855380`) | Tissue stiffening induces histone serotonylation and primes migratory cell states in vivo. | [Claude](reports/PMC13855380_Nat_Cell_Biol_claude.md) · [Codex](reports/PMC13855380_Nat_Cell_Biol_codex.md) |
+| 14 | *Nat Immunol* | 2024-06-04 | [10.1038/s41590-024-01856-3](https://doi.org/10.1038/s41590-024-01856-3) (`PMC11224020`) | 新战果！这篇Nature子刊研究免疫哨兵细胞被挤压后怎样去淋巴结报信，关系人体免疫平衡；查出两个不同实验共用73个相同读数，还有多处数据成段重复。 | [Claude](reports/PMC11224020_Nat_Immunol_claude.md) · [Codex](reports/PMC11224020_Nat_Immunol_codex.md) |
+| 15 | *Nat Immunol* | 2024-08-07 | [10.1038/s41590-024-01925-7](https://doi.org/10.1038/s41590-024-01925-7) (`PMC11436379`) | 这篇Nature子刊研究把免疫药打进肿瘤、带动全身抗癌，关乎癌症治疗；核查发现不同剂量组的小鼠有两对读数相同，影响有限。 | [Claude](reports/PMC11436379_Nat_Immunol_claude.md) · [Codex](reports/PMC11436379_Nat_Immunol_codex.md) |
+| 16 | *Nat Immunol* | 2026-07-21 | [10.1038/s41590-026-02599-z](https://doi.org/10.1038/s41590-026-02599-z) (`PMC13506347`) | 这篇Nature子刊研究肠道菌群失衡怎样引发自身免疫病，关系到肠炎和狼疮。双盲查出两组小鼠数据各4个数整段复制成8只，去重后三处显著性消失。 | [Claude](reports/PMC13506347_Nat_Immunol_claude.md) · [Codex](reports/PMC13506347_Nat_Immunol_codex.md) |
+| 17 | *Nat Metab* | 2023-11-09 | [10.1038/s42255-023-00931-7](https://doi.org/10.1038/s42255-023-00931-7) (`PMC10730394`) | 这篇研究肠道激素GIP如何经大脑管食欲和体重，关系减肥药原理；查出甘油三酯与胆固醇两图数据全同，两种组织内参也全同。 | [Claude](reports/PMC10730394_Nat_Metab_claude.md) · [Codex](reports/PMC10730394_Nat_Metab_codex.md) |
+| 18 | *Nat Metab* | 2025-12-05 | [10.1038/s42255-025-01410-x](https://doi.org/10.1038/s42255-025-01410-x) (`PMC12727499`) | Pathway coessentiality mapping reveals complex II is required for de novo purine biosynthesis in acute myeloid leukaemia. | [Claude](reports/PMC12727499_Nat_Metab_claude.md) · [Codex](reports/PMC12727499_Nat_Metab_codex.md) |
+| 19 | *Nat Metab* | 2026-07-13 | [10.1038/s42255-026-01555-3](https://doi.org/10.1038/s42255-026-01555-3) (`PMC13400315`) | 这篇Nature代谢论文研究神经外膜怎样帮人防肥胖，关系减重。核查发现：两种脂肪的测量值小数一模一样只差整数，两只对照鼠还被重复计数。 | [Claude](reports/PMC13400315_Nat_Metab_claude.md) · [Codex](reports/PMC13400315_Nat_Metab_codex.md) |
+| 20 | *Nat Metab* | 2026-08-20 | [10.1038/s42255-026-01583-z](https://doi.org/10.1038/s42255-026-01583-z) (`PMC13493318`) | 这篇研究饮食中的异亮氨酸、缬氨酸怎样助长前列腺癌，关系男性健康；核查发现多组激素质谱读数只差整数加小零头，不像独立测量。 | [Claude](reports/PMC13493318_Nat_Metab_claude.md) · [Codex](reports/PMC13493318_Nat_Metab_codex.md) |
+| 21 | *Nat Metab* | 2026-12-16 | [10.1038/s42255-026-01674-x](https://doi.org/10.1038/s42255-026-01674-x) (`PMC13885917`) | Dietary polyunsaturated fatty acids programme dendritic cell function through NRF2-dependent regulation | [Claude](reports/PMC13885917_Nat_Metab_claude.md) · [Codex](reports/PMC13885917_Nat_Metab_codex.md) |
+| 22 | *Nat Neurosci* | 2026-06-19 | [10.1038/s41593-026-02341-w](https://doi.org/10.1038/s41593-026-02341-w) (`PMC13433267`) | 这篇研究一种脂肪酰胺能否保护视网膜、延缓失明，关系眼病患者；核查发现不同治疗组视功能读数成串相同，还有均值混作样本点。 | [Claude](reports/PMC13433267_Nat_Neurosci_claude.md) · [Codex](reports/PMC13433267_Nat_Neurosci_codex.md) |
+| 23 | *Nat Neurosci* | 2026-06-26 | [10.1038/s41593-026-02320-1](https://doi.org/10.1038/s41593-026-02320-1) (`PMC13433254`) | 这篇研究大脑免疫细胞衰老，关系到老年痴呆。查出神经元衰老分数竟是另一实验的基因读数，同批数字还换了药名重用。 | [Claude](reports/PMC13433254_Nat_Neurosci_claude.md) · [Codex](reports/PMC13433254_Nat_Neurosci_codex.md) |
 
----
+## Tier 3 · *Nature Communications*
 
-## 3. *Nature Cell Biology* (2026-11-26) — `10.1038/s41556-026-02117-1` (`PMC13855380`)
-**Title**: *Tissue stiffening induces histone serotonylation and primes migratory cell states in vivo*
+| # | Journal | Date | DOI / PMCID | Plain Summary | Blind Reports |
+|---:|---|---|---|---|---|
+| 1 | *Nat Commun* | 2024-11-17 | [10.1038/s41467-024-54036-0](https://doi.org/10.1038/s41467-024-54036-0) (`PMC11570694`) | 新战果！这篇研究细胞怎样控制骨架蛋白产量，关系细胞正常分裂；源数据里“原始”定量值竟由结果开方倒算，蛋白印迹第三次重复疑为第一次重测。 | [Claude](reports/PMC11570694_Nat_Commun_claude.md) · [Codex](reports/PMC11570694_Nat_Commun_codex.md) |
+| 2 | *Nat Commun* | 2024-11-17 | [10.1038/s41467-024-54387-8](https://doi.org/10.1038/s41467-024-54387-8) (`PMC11570600`) | 新战果！这篇论文找肝内胆管癌的致病基因，关系到肝癌患者用药，却查出不同处理、不同细胞的实验数字几乎照搬，只改了个别数。 | [Claude](reports/PMC11570600_Nat_Commun_claude.md) · [Codex](reports/PMC11570600_Nat_Commun_codex.md) |
+| 3 | *Nat Commun* | 2024-11-19 | [10.1038/s41467-024-54260-8](https://doi.org/10.1038/s41467-024-54260-8) (`PMC11577015`) | 这篇自然通讯研究改造细菌蛋白，做查水中药物残留的传感器，关系用水安全；核实奎宁两个浓度共用一条曲线，还在同组当成两次重复。 | [Claude](reports/PMC11577015_Nat_Commun_claude.md) · [Codex](reports/PMC11577015_Nat_Commun_codex.md) |
+| 4 | *Nat Commun* | 2024-11-19 | [10.1038/s41467-024-54399-4](https://doi.org/10.1038/s41467-024-54399-4) (`PMC11576971`) | 这篇论文研究两个刹车蛋白怎样防止炎症失控,关系到自身炎症病。核查发现主图蛋白定量除错基准,补充表还有六个数跨蛋白照搬。 | [Claude](reports/PMC11576971_Nat_Commun_claude.md) · [Codex](reports/PMC11576971_Nat_Commun_codex.md) |
+| 5 | *Nat Commun* | 2024-11-20 | [10.1038/s41467-024-54356-1](https://doi.org/10.1038/s41467-024-54356-1) (`PMC11868579`) | 这篇论文研究怎么关掉癌细胞造蛋白的开关，关系到抗癌新药；源数据里不同细胞株、加药组和对照组的生长曲线整块相同，还有孔被重复计数。 | [Claude](reports/PMC11868579_Nat_Commun_claude.md) · [Codex](reports/PMC11868579_Nat_Commun_codex.md) |
+| 6 | *Nat Commun* | 2024-11-20 | [10.1038/s41467-024-52757-w](https://doi.org/10.1038/s41467-024-52757-w) (`PMC11579375`) | 这篇研究儿童肝癌为何对药反应不同，关系到患儿选药。核查发现两处不同药物的细胞存活数据雷同，一处12格全同，一处12格中9格相同。 | [Claude](reports/PMC11579375_Nat_Commun_claude.md) · [Codex](reports/PMC11579375_Nat_Commun_codex.md) |
+| 7 | *Nat Commun* | 2024-11-22 | [10.1038/s41467-024-54571-w](https://doi.org/10.1038/s41467-024-54571-w) (`PMC11584757`) | 新战果！这篇论文研究抗癌药来那度胺为何让骨髓瘤患者严重贫血，关乎用药安全；去T细胞组与硼替佐米组数字雷同，仅差整百。 | [Claude](reports/PMC11584757_Nat_Commun_claude.md) · [Codex](reports/PMC11584757_Nat_Commun_codex.md) |
+| 8 | *Nat Commun* | 2024-11-27 | [10.1038/s41467-024-54337-4](https://doi.org/10.1038/s41467-024-54337-4) (`PMC11603134`) | 这篇论文找心脏天然起搏细胞的标记,关系到心跳过慢者将来的生物起搏器;本轮核查发现两套独立分选实验共用一组相同数据,另有三处表头颠倒。 | [Claude](reports/PMC11603134_Nat_Commun_claude.md) · [Codex](reports/PMC11603134_Nat_Commun_codex.md) |
+| 9 | *Nat Commun* | 2024-11-28 | [10.1038/s41467-024-54548-9](https://doi.org/10.1038/s41467-024-54548-9) (`PMC11605055`) | 这篇用线虫研究染色体如何正确配对，配错会致不育和流产。核查发现关键突变体产仔图与原始数据对不上，十一行总数也加不拢。 | [Claude](reports/PMC11605055_Nat_Commun_claude.md) · [Codex](reports/PMC11605055_Nat_Commun_codex.md) |
+| 10 | *Nat Commun* | 2024-12-03 | [10.1038/s41467-024-54975-8](https://doi.org/10.1038/s41467-024-54975-8) (`PMC11615044`) | 这篇论文研究胰腺癌周围细胞怎样帮肿瘤躲开免疫，关系到治疗选择。核出百分比除错分母、蛋白条带扣错本底、人类表混入小鼠数据，未见造假证据。 | [Claude](reports/PMC11615044_Nat_Commun_claude.md) · [Codex](reports/PMC11615044_Nat_Commun_codex.md) |
+| 11 | *Nat Commun* | 2024-12-16 | [10.1038/s41467-024-55295-7](https://doi.org/10.1038/s41467-024-55295-7) (`PMC11649909`) | 这篇研究用益母草成分衍生药抢救急性肝衰竭，关系到吃错药伤肝的人；双盲核出不同指标的数据小数位成片相同，只改了整数位。 | [Claude](reports/PMC11649909_Nat_Commun_claude.md) · [Codex](reports/PMC11649909_Nat_Commun_codex.md) |
+| 12 | *Nat Commun* | 2024-12-30 | [10.1038/s41467-024-55055-7](https://doi.org/10.1038/s41467-024-55055-7) (`PMC11685665`) | 新战果！这篇论文研究神经细胞怎么就地造“护理蛋白”清垃圾，关系到渐冻症等脑病；双盲揪出两种基因、不同药物组数据雷同，还有整段重复充样本。 | [Claude](reports/PMC11685665_Nat_Commun_claude.md) · [Codex](reports/PMC11685665_Nat_Commun_codex.md) |
+| 13 | *Nat Commun* | 2024-12-30 | [10.1038/s41467-024-55015-1](https://doi.org/10.1038/s41467-024-55015-1) (`PMC11686233`) | 这篇研究乳酸菌产物苯乳酸能否抗衰老、护肌肉，关乎老人健康。核查发现：苯乳酸组与叶黄素组的线虫速度，20个数全部相同。 | [Claude](reports/PMC11686233_Nat_Commun_claude.md) · [Codex](reports/PMC11686233_Nat_Commun_codex.md) |
+| 14 | *Nat Commun* | 2026-10-05 | [10.1038/s41467-026-78274-6](https://doi.org/10.1038/s41467-026-78274-6) (`PMC13728156`) | 新战果！这篇论文研究断糖加二甲双胍怎样饿死一类肾癌，关系癌症治疗，但补图S4的辅酶数据，不同组、不同细胞的小数尾巴竟一模一样。 | [Claude](reports/PMC13728156_Nat_Commun_claude.md) · [Codex](reports/PMC13728156_Nat_Commun_codex.md) |
+| 15 | *Nat Commun* | 2026-10-06 | [10.1038/s41467-026-78304-3](https://doi.org/10.1038/s41467-026-78304-3) (`PMC13728165`) | 这篇论文研究弥漫型胃癌为何躲过免疫、哪种免疫药可能有效，关系胃癌患者用药；双盲查出五组细胞死亡数据同两列雷同，对照肿瘤跨图复用。 | [Claude](reports/PMC13728165_Nat_Commun_claude.md) · [Codex](reports/PMC13728165_Nat_Commun_codex.md) |
+| 16 | *Nat Commun* | 2026-10-12 | [10.1038/s41467-026-78645-z](https://doi.org/10.1038/s41467-026-78645-z) (`PMC13812099`) | 这篇论文研究基因组里的“跳跃基因”怎样当开关，有助理解发育和疾病；查出第4天统计整列照搬第0天，另有一组qPCR三连值重复。 | [Claude](reports/PMC13812099_Nat_Commun_claude.md) · [Codex](reports/PMC13812099_Nat_Commun_codex.md) |
+| 17 | *Nat Commun* | 2026-10-12 | [10.1038/s41467-026-78445-5](https://doi.org/10.1038/s41467-026-78445-5) (`PMC13748586`) | 这篇Nat Commun用酵母研究染色体末端基因怎么被关掉，有助理解衰老和癌症，实锤是同批四个菌株的重复3照抄重复1，样本数虚增。 | [Claude](reports/PMC13748586_Nat_Commun_claude.md) · [Codex](reports/PMC13748586_Nat_Commun_codex.md) |
+| 18 | *Nat Commun* | 2026-10-15 | [10.1038/s41467-026-78419-7](https://doi.org/10.1038/s41467-026-78419-7) (`PMC13759529`) | 这篇渐冻症论文研究压低一个基因能否修复神经指挥肌肉，关系瘫痪治疗；双盲揪出一条神经元钙信号被当成肌肉数据进了统计，另有三列整段重复。 | [Claude](reports/PMC13759529_Nat_Commun_claude.md) · [Codex](reports/PMC13759529_Nat_Commun_codex.md) |
+| 19 | *Nat Commun* | 2026-10-16 | [10.1038/s41467-026-78375-2](https://doi.org/10.1038/s41467-026-78375-2) (`PMC13771029`) | 这篇论文研究高血压怎么通过免疫细胞伤心脏，关系到很多老年心衰患者。源数据里两种线粒体的一条耗氧曲线几乎整条相同，还有三对小鼠脏器数据重复。 | [Claude](reports/PMC13771029_Nat_Commun_claude.md) · [Codex](reports/PMC13771029_Nat_Commun_codex.md) |
+| 20 | *Nat Commun* | 2026-10-16 | [10.1038/s41467-026-78454-4](https://doi.org/10.1038/s41467-026-78454-4) (`PMC13771120`) | 这篇论文用AI读基因说明来找哮喘、肥胖等病的风险基因，关系到找药。核查发现文献佐证图与原始数据对不上，27行交集竟比全集还大。 | [Claude](reports/PMC13771120_Nat_Commun_claude.md) · [Codex](reports/PMC13771120_Nat_Commun_codex.md) |
+| 21 | *Nat Commun* | 2026-10-24 | [10.1038/s41467-026-78646-y](https://doi.org/10.1038/s41467-026-78646-y) (`PMC13793288`) | 这篇AI论文研究基因开关怎么控制细胞，关系脑发育和黑色素瘤耐药；查出图6d两条本应独立的曲线几乎逐像素重合，图7d距离与原表矛盾。 | [Claude](reports/PMC13793288_Nat_Commun_claude.md) · [Codex](reports/PMC13793288_Nat_Commun_codex.md) |
+| 22 | *Nat Commun* | 2026-11-01 | [10.1038/s41467-026-79165-6](https://doi.org/10.1038/s41467-026-79165-6) (`PMC13830747`) | 新战果！这篇论文研究小分子能否修复DNA、延缓衰老，关系早衰和健康老龄化；原表里年长组竟是年轻组逐个乘1.2，还有成段复制和改首位数字。 | [Claude](reports/PMC13830747_Nat_Commun_claude.md) · [Codex](reports/PMC13830747_Nat_Commun_codex.md) |
+| 23 | *Nat Commun* | 2026-11-01 | [10.1038/s41467-026-79210-4](https://doi.org/10.1038/s41467-026-79210-4) (`PMC13830744`) | 新战果！这篇论文研究唐氏综合征胎儿肺为何发育异常，关系患儿呼吸健康；查出两个供体基因读数重复、同批样本数值被改，大量小数尾数异常扎堆。 | [Claude](reports/PMC13830744_Nat_Commun_claude.md) · [Codex](reports/PMC13830744_Nat_Commun_codex.md) |
+| 24 | *Nat Commun* | 2026-11-17 | [10.1038/s41467-026-79461-1](https://doi.org/10.1038/s41467-026-79461-1) (`PMC13778254`) | 新战果！这篇论文研究活性氧在心肌细胞哪里产生更伤心脏，跟心衰有关；核查发现多条细胞曲线成段重复还算进样本量，不同处理组数据也雷同。 | [Claude](reports/PMC13778254_Nat_Commun_claude.md) · [Codex](reports/PMC13778254_Nat_Commun_codex.md) |
+| 25 | *Nat Commun* | 2026-12-17 | [10.1038/s41467-026-79938-z](https://doi.org/10.1038/s41467-026-79938-z) (`PMC13881740`) | SorCS2 controls Wnt signaling homeostasis during neurodevelopment by regulating Ror2 activity and trafficking. | [Claude](reports/PMC13881740_Nat_Commun_claude.md) · [Codex](reports/PMC13881740_Nat_Commun_codex.md) |
 
-1. **Fig. 1c vs Fig. 2c (`MOESM26_ESM.xlsx` `C5:C9` vs `MOESM28_ESM.xlsx` `A13:A17`)**: Five consecutive 6-decimal values from two distinct developmental stages satisfy `B = ROUND(A × 0.898947649, 6)` with max residual `4.45×10⁻⁷` (Pearson `r = 0.99999999999994`).
-2. **Fig. 3g vs Fig. 4f (Published PDF legends)**: Two distinct GO enrichment analyses (`n = 378` genes vs `n = 183` subset) report **7/7 identical adjusted P-values** (e.g., Cytoskeleton organization = 7.7% in both, yet identical `P = 5.59×10⁻⁹`).
-
----
-
-## 4. *Nature Communications* (2026-12-17) — `10.1038/s41467-026-79938-z` (`PMC13881740`)
-**Title**: *SorCS2 controls Wnt signaling homeostasis during neurodevelopment by regulating Ror2 activity and trafficking*
-
-- **Fig. 10h vs Fig. 10k (`MOESM13_ESM.xlsx` / `Figure 10`)**: Two distinct proteins (total Ror2 vs active β-catenin) share **12 / 12 identical 9-decimal values** across all 6 WT and 6 KO embryos, appearing identically in the published scatter plots.
-
----
-
-## 5. *Nature Cell Biology* (2025-11-26) — `10.1038/s41556-025-01811-w` (`PMC12662399`)
-**Title**: *Smart spatial omics (S2-omics) optimizes region of interest selection to capture molecular heterogeneity in diverse tissues*
-
-- **Supplementary Fig. S2 (`MOESM5_ESM.xlsx` / `supplementary_figure_s2_source_`)**: Out of 500 random ROI rows, **201 rows (1,206 cells)** are exact duplicates (`B2:G201` = `B203:G402`, plus `B2:G2` = `B202:G202`).
-
----
-
-## 6. *Nature Cell Biology* (2025-11-28) — `10.1038/s41556-025-01795-7` (`PMC12717007`)
-**Title**: *Multi-omics identify hallmark protein and lipid features of small extracellular vesicles circulating in human plasma*
-
-- **Supplementary Table 32 (`MOESM4_ESM.xlsx`)**: **16 pairs** of lipid isomers labeled `[a]` and `[b]` have **72/72 cell-for-cell identical values** across all 72 human plasma samples.
-
----
-
-## 7. *Nature Metabolism* (2025-12-05) — `10.1038/s42255-025-01410-x` (`PMC12727499`)
-**Title**: *Pathway coessentiality mapping reveals complex II is required for de novo purine biosynthesis in acute myeloid leukaemia*
-
-- **Fig. 4 (`MOESM3_ESM.xlsx` / `Fig4_data1`)**: Two distinct aspartate isotopologue peaks share **9 / 9 identical values** across all replicates.
