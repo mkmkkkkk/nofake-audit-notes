@@ -1,6 +1,6 @@
 # Open Source-Data Integrity Notes (2020–2026 Life Sciences)
 
-> **Last Updated**: 2026-12-30 07:04 · **Total Dual-Verified Papers**: **89** (all PubPeer 0-comment at scan time)
+> **Last Updated**: 2026-12-30 07:16 · **Total Dual-Verified Papers**: **89** (all PubPeer 0-comment at scan time)
 >
 > **Methodology & Restraint Notice**
 > Every entry below documents **reproducible numerical discrepancies** verified directly from publicly deposited Source Data spreadsheets (`.xlsx` via NIH PMC Open Access) and published figure legends.
